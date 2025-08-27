@@ -1,0 +1,43 @@
+# Render Configuration for ModShaker
+# This file configures how Render deploys your Spring Boot application
+
+services:
+  - type: web
+    name: modshaker
+    env: java
+    region: prague  # Choose the closest region to your users
+    
+    # Build settings
+    buildCommand: ./mvnw clean package -DskipTests
+    
+    # Start command for the application
+    startCommand: java -jar target/*.jar --server.port=$PORT
+    
+    # Environment variables
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SERVER_PORT
+        value: $PORT
+      - key: SERVER_SSL_ENABLED
+        value: "false"  # Let Render handle HTTPS
+    
+    # Auto-deploy settings
+    autoDeploy: true
+    
+    # Resource settings (Free tier)
+    plan: free
+    
+    # Health check path (should return 200 OK when app is healthy)
+    healthCheckPath: /actuator/health
+    
+    # Build environment
+    build:
+      nodeVersion: 18.x  # If you have any frontend build steps
+    
+    # Add any custom domains here after initial deployment
+    # customDomains:
+    #   - name: modshaker.com
+    #     domain: modshaker.com
+    #   - name: www.modshaker.com
+    #     domain: www.modshaker.com
